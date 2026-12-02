@@ -11,29 +11,6 @@ export type MongoSearchQuery<T extends object> = {
     [K in keyof Flatten<T>]?: Flatten<T>[K] | QuerySelector<Flatten<T>[K]>
 }
 
-export function flattenForUpdate<T extends object>(object: T, prefix = ''): Partial<Flatten<T>> {
-    const _o = object as any;
-    let result: any = {};
-
-    for (let key of Object.keys(object) as any[]) {
-        if (typeof key != 'string' && typeof key != 'number') continue;
-        if (_o[key] === undefined) continue;
-        if (_o[key] === null || Array.isArray(_o[key]) || (_o[key] instanceof Date)) {
-            result[prefix + key] = _o[key];
-            continue;
-        }
-        if (typeof _o[key] == 'object') {
-            const nested = flattenForUpdate(_o[key], prefix + key + '.');
-            Object.assign(result, nested);
-            continue;
-        }
-        result[prefix + key] = _o[key];
-    }
-
-    return result;
-}
-
-
 export function cursorOffsetAggregation<T extends object>(
     sortField: keyof Flatten<T>, lastValue: number | string, fieldSort: 'asc' | 'desc',
     idField: keyof Flatten<T>, lastId: number | string

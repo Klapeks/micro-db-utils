@@ -34,7 +34,6 @@ export type MongoDBConnectOptions = Omit<DatabaseOptions & {
 export type MongoSearchQuery<T extends object> = {
     [K in keyof Flatten<T>]?: Flatten<T>[K] | QuerySelector<Flatten<T>[K]>;
 };
-export declare function flattenForUpdate<T extends object>(object: T, prefix?: string): Partial<Flatten<T>>;
 export declare function cursorOffsetAggregation<T extends object>(sortField: keyof Flatten<T>, lastValue: number | string, fieldSort: 'asc' | 'desc', idField: keyof Flatten<T>, lastId: number | string): PipelineStage;
 export declare class MongoDBConnection {
     static createCounter<T extends string>(name?: string): {

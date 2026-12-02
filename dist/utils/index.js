@@ -19,3 +19,4 @@ Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./columns.types"), exports);
 __exportStar(require("./sqlite3.utils"), exports);
 __exportStar(require("./where.utils"), exports);
+__exportStar(require("./flatten"), exports);

@@ -36,34 +36,10 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
     }
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.MongoGeoPoint = exports.MongoDBConnection = exports.cursorOffsetAggregation = exports.flattenForUpdate = void 0;
+exports.MongoGeoPoint = exports.MongoDBConnection = exports.cursorOffsetAggregation = void 0;
 var utils_1 = require("@klapeks/utils");
 var quiet_require_1 = require("../../utils/quiet.require");
 var mongooseModule = (0, quiet_require_1.quietRequire)('mongoose');
-function flattenForUpdate(object, prefix) {
-    if (prefix === void 0) { prefix = ''; }
-    var _o = object;
-    var result = {};
-    for (var _i = 0, _a = Object.keys(object); _i < _a.length; _i++) {
-        var key = _a[_i];
-        if (typeof key != 'string' && typeof key != 'number')
-            continue;
-        if (_o[key] === undefined)
-            continue;
-        if (_o[key] === null || Array.isArray(_o[key]) || (_o[key] instanceof Date)) {
-            result[prefix + key] = _o[key];
-            continue;
-        }
-        if (typeof _o[key] == 'object') {
-            var nested = flattenForUpdate(_o[key], prefix + key + '.');
-            Object.assign(result, nested);
-            continue;
-        }
-        result[prefix + key] = _o[key];
-    }
-    return result;
-}
-exports.flattenForUpdate = flattenForUpdate;
 function cursorOffsetAggregation(sortField, lastValue, fieldSort, idField, lastId) {
     var _a, _b, _c;
     return {
